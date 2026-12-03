@@ -65,8 +65,10 @@
 <main id="cards"></main>
 
 <script>
-// The board's local API (board-kiosk/mixer_api.py). Override with ?api=http://host:port
-const API = (new URLSearchParams(location.search).get('api') || 'http://127.0.0.1:8090').replace(/\/$/, '');
+// The board's local API (board-kiosk/mixer_api.py). On the kiosk this page is served by that
+// API at http://127.0.0.1:8090/, so it uses the same address. Override with ?api=http://host:port
+const API = (new URLSearchParams(location.search).get('api') ||
+             (location.port === '8090' ? location.origin : 'http://127.0.0.1:8090')).replace(/\/$/, '');
 const POLL_MS = 1000;
 
 // One card per API node key, in this order.
